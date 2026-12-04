@@ -160,7 +160,7 @@ export function MapCarousel({
                   aria-label={`Ampliar ${mapa.numero} — ${mapa.titulo}`}
                 >
                   <img
-                    src={mapa.imageSrc}
+                    src={mapa.imageSrc.replace('/images/', '/previews/v1/')} width={1819} height={2572}
                     alt={`${mapa.numero} — ${mapa.titulo}`}
                     className="w-full h-full object-contain pointer-events-none"
                     loading="lazy"
