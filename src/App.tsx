@@ -164,7 +164,8 @@ export default function App() {
                   alt="Mapa Visual de Aprovação PMPR 2027 — Capa do e-book, celular e folhas de mapas visuais"
                   className="w-full h-auto block object-contain"
                   loading="eager"
-                  decoding="sync"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -220,7 +221,7 @@ export default function App() {
         </section>
 
         {/* 5. BLOCO DE OPORTUNIDADE DO CONCURSO */}
-        <section className="bg-[#302B23] text-white py-11 sm:py-14 px-4 border-y-2 border-[#D9B65D]/40">
+        <section data-deferred-section="" className="bg-[#302B23] text-white py-11 sm:py-14 px-4 border-y-2 border-[#D9B65D]/40">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight text-balance">
@@ -263,7 +264,7 @@ export default function App() {
         </section>
 
         {/* 6. PRIMEIRO CARROSSEL — VEJA O MATERIAL POR DENTRO */}
-        <section className="py-12 sm:py-16 px-4 bg-white" aria-labelledby="carrossel-mapas-titulo">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-white" aria-labelledby="carrossel-mapas-titulo">
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-8">
               <p className="text-xs font-bold tracking-[0.12em] uppercase text-[#897653]">
@@ -303,7 +304,7 @@ export default function App() {
         </section>
 
         {/* 7. BLOCO — O MAPA VISUAL POSSUI */}
-        <section className="py-12 sm:py-16 px-4 bg-[#FAF7F0] border-y border-[#897653]/15">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-[#FAF7F0] border-y border-[#897653]/15">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-9">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight text-balance">
@@ -416,7 +417,7 @@ export default function App() {
         </section>
 
         {/* 8. BLOCO — MÉTODO DE ESTUDO VISUAL */}
-        <section className="py-12 sm:py-16 px-4 bg-[#F5F0E5]">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-[#F5F0E5]">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-9">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight text-balance">
@@ -525,7 +526,7 @@ export default function App() {
         </section>
 
         {/* 9. BLOCO — O QUE MUDA NA SUA PREPARAÇÃO */}
-        <section className="py-12 sm:py-16 px-4 bg-white">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-white">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-9">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight text-balance">
@@ -593,7 +594,7 @@ export default function App() {
         </section>
 
         {/* 10. SEGUNDO CARROSSEL — DEMONSTRAÇÃO DETALHADA */}
-        <section
+        <section data-deferred-section=""
           className="py-12 sm:py-16 px-4 bg-[#FAF7F0] border-y border-[#897653]/15"
           aria-labelledby="carrossel-detalhes-titulo"
         >
@@ -621,7 +622,7 @@ export default function App() {
         </section>
 
         {/* 11. BLOCO — PARA QUEM É O MATERIAL */}
-        <section className="py-12 sm:py-16 px-4 bg-white">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-white">
           <div className="max-w-4xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-8">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight text-balance">
@@ -650,7 +651,7 @@ export default function App() {
         </section>
 
         {/* 12. BLOCO — TUDO O QUE VOCÊ VAI RECEBER */}
-        <section className="py-12 sm:py-16 px-4 bg-white border-t border-[#897653]/15">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-white border-t border-[#897653]/15">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-3xl mx-auto mb-9">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight text-balance">
@@ -715,7 +716,7 @@ export default function App() {
         </section>
 
         {/* 13. BLOCO DE BÔNUS EXCLUSIVOS */}
-        <section aria-labelledby="bonus-titulo">
+        <section data-deferred-section="" aria-labelledby="bonus-titulo">
           <div className="bg-[#302B23] text-white py-8 px-4 border-y-2 border-[#D9B65D]">
             <div className="max-w-4xl mx-auto text-center">
               <p className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-[#D9B65D]">
@@ -794,7 +795,7 @@ export default function App() {
         </section>
 
         {/* 14. BLOCO DE OFERTAS */}
-        <section id="ofertas" className="py-12 sm:py-16 px-4 bg-[#F5F0E5] border-t border-[#897653]/20">
+        <section data-deferred-section="" id="ofertas" className="py-12 sm:py-16 px-4 bg-[#F5F0E5] border-t border-[#897653]/20">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-9">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight text-balance">
@@ -961,7 +962,7 @@ export default function App() {
         </section>
 
         {/* 15. BLOCO DE VALOR PERCEBIDO */}
-        <section className="py-12 sm:py-16 px-4 bg-white">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-white">
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             {/* Ilustração: várias folhas organizadas, calendário e relógio */}
             <div className="md:col-span-5 flex justify-center">
@@ -1013,7 +1014,7 @@ export default function App() {
         <ReviewsOrGallerySection onSelectMap={openMapLightbox} />
 
         {/* 17. BLOCO DE GARANTIA */}
-        <section className="py-12 sm:py-14 px-4 bg-[#FAF7F0] border-y border-[#897653]/15">
+        <section data-deferred-section="" className="py-12 sm:py-14 px-4 bg-[#FAF7F0] border-y border-[#897653]/15">
           <div className="max-w-3xl mx-auto rounded-[18px] bg-white border border-[#D9B65D]/50 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
             {/* Selo 3D dourado, marrom e branco */}
             <div className="shrink-0 relative w-32 h-32 rounded-full bg-gradient-to-br from-[#F3DC96] via-[#D9B65D] to-[#9E7D34] p-1.5 shadow-[0_12px_25px_-8px_rgba(158,125,52,0.55)] flex items-center justify-center">
@@ -1043,7 +1044,7 @@ export default function App() {
         </section>
 
         {/* 18. BLOCO — COMO RECEBER O MATERIAL */}
-        <section className="py-12 sm:py-16 px-4 bg-white">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-white">
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-9">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight">
@@ -1102,7 +1103,7 @@ export default function App() {
         </section>
 
         {/* 19. PERGUNTAS FREQUENTES */}
-        <section className="py-12 sm:py-16 px-4 bg-[#FAF7F0] border-t border-[#897653]/15">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-[#FAF7F0] border-t border-[#897653]/15">
           <div className="max-w-4xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-8">
               <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#302B23] tracking-tight">
@@ -1114,7 +1115,7 @@ export default function App() {
         </section>
 
         {/* 20. ÚLTIMA CHAMADA */}
-        <section className="py-12 sm:py-16 px-4 bg-[#302B23] text-white border-t-2 border-[#D9B65D]">
+        <section data-deferred-section="" className="py-12 sm:py-16 px-4 bg-[#302B23] text-white border-t-2 border-[#D9B65D]">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight text-balance">
               O edital pode sair em breve. Sua preparação pode começar hoje.
