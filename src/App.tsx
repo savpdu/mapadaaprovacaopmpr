@@ -160,7 +160,11 @@ export default function App() {
             <div className="mt-6 max-w-3xl mx-auto">
               <div className="rounded-[18px] overflow-hidden border border-[#897653]/25 bg-[#0C1C36] shadow-[0_18px_40px_-14px_rgba(48,43,35,0.35)]">
                 <img
-                  src="/assets/aistudio/image_9e146447.png"
+                  src="/assets/aistudio/hero-960.webp"
+                  srcSet="/assets/aistudio/hero-640.webp 640w, /assets/aistudio/hero-960.webp 960w, /assets/aistudio/hero-1280.webp 1280w"
+                  sizes="(min-width: 800px) 768px, calc(100vw - 32px)"
+                  width={1376}
+                  height={768}
                   alt="Mapa Visual de Aprovação PMPR 2027 — Capa do e-book, celular e folhas de mapas visuais"
                   className="w-full h-auto block object-contain"
                   loading="eager"
