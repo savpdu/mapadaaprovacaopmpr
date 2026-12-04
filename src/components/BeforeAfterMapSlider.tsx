@@ -68,7 +68,7 @@ export function BeforeAfterMapSlider() {
         {/* CAMADA BASE (DIREITA): ESTUDO COM O MAPA VISUAL REAL */}
         <div className="absolute inset-0 bg-[#EFECE4] overflow-hidden">
           <img
-            src="/images/mapas/mapa-004.webp"
+            src="/previews/v1/mapas/mapa-004.webp" width={1819} height={2572}
             alt="Estudo com o Mapa Visual — Mapa 004 Segurança Pública Art. 144 PMPR 2027"
             className="w-full h-full object-cover object-top pointer-events-none"
             draggable={false}
