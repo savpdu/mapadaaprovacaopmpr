@@ -150,7 +150,7 @@ export function DetailCarousel({
                   aria-label={`Ampliar recorte: ${item.etiqueta}`}
                 >
                   <img
-                    src={item.imageSrc}
+                    src={item.imageSrc.replace('/images/', '/previews/v1/')}
                     alt={`${item.etiqueta} — ${item.titulo}`}
                     className="max-w-full max-h-full object-contain rounded-lg shadow-xs pointer-events-none"
                     loading="lazy"
