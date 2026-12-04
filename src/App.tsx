@@ -112,11 +112,23 @@ export default function App() {
     setLightboxState({ slides, index });
   };
 
+  const upgradeDialog = React.useRef<HTMLDialogElement>(null);
+
   const handleCheckoutClick = (
     plan: 'Plano Básico' | 'Plano Completo',
     baseUrl: string,
     price: number
   ) => {
+    if (plan === 'Plano Básico' && !upgradeDialog.current?.open) {
+      const dialog = upgradeDialog.current;
+      if (!dialog) return;
+      dialog.querySelectorAll<HTMLImageElement>('img[data-upgrade-image]').forEach(img => {
+        if (!img.getAttribute('src')) img.src = '/images/bonus/' + img.dataset.upgradeImage + '.webp';
+      });
+      dialog.showModal();
+      return;
+    }
+    upgradeDialog.current?.close();
     trackInitiateCheckout(plan, price);
     const finalUrl = buildCheckoutUrl(baseUrl);
     window.setTimeout(() => {
@@ -1208,6 +1220,48 @@ export default function App() {
           </button>
         </div>
       )}
+
+      <dialog
+        ref={upgradeDialog}
+        aria-labelledby="upgrade-title"
+        className="fixed inset-0 m-auto w-[calc(100%-28px)] max-w-[440px] max-h-[90dvh] overflow-y-auto rounded-2xl border-2 border-[#D9B65D] bg-white p-0 text-[#302B23] shadow-2xl backdrop:bg-black/70"
+        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
+      >
+        <div className="relative">
+          <div className="bg-[#302B23] px-10 py-3 text-center text-[#D9B65D] font-bold text-xs tracking-widest uppercase">
+            Oferta de upgrade
+          </div>
+          <button type="button" aria-label="Fechar oferta" onClick={() => upgradeDialog.current?.close()} className="absolute right-2 top-1.5 w-9 h-9 text-white text-2xl cursor-pointer">×</button>
+          <div className="px-5 py-4 text-center">
+            <h2 id="upgrade-title" className="font-display font-extrabold text-[30px] leading-none">Por apenas R$10 a mais, leve a versão completa!</h2>
+            <p className="mt-2 text-sm">Receba o material principal e os 3 bônus exclusivos para reforçar sua preparação.</p>
+            <div className="grid grid-cols-3 gap-2 mt-4 items-center">
+              {[
+                ['taf', 'Guia do TAF'],
+                ['redacao', 'Redação Descomplicada'],
+                ['simulados', 'Simulados Comentados']
+              ].map(([id, label]) => (
+                <div key={id} className="min-w-0">
+                  {<img data-upgrade-image={id} alt={label} className="w-full h-[88px] object-contain" />}
+                  <p className="text-[11px] leading-tight font-semibold mt-1">{label}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 rounded-xl bg-[#F5F0E5] p-3 text-sm font-semibold">
+              <span className="flex justify-center items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#16803C]" /> Inclui atualização pós-edital</span>
+              <p className="mt-2 text-xs text-[#897653]">Plano completo · pagamento único</p>
+              <p className="font-display font-extrabold text-5xl leading-none text-[#16803C]">R$27,00</p>
+            </div>
+            <button type="button" autoFocus onClick={() => handleCheckoutClick('Plano Completo', SITE_CONFIG.checkoutLinks.CHECKOUT_COMPLETO, SITE_CONFIG.prices.completo)} className="mt-4 w-full rounded-xl bg-[#16803C] hover:bg-[#126A31] text-white px-3 py-3.5 font-display font-bold text-xl leading-tight cursor-pointer">
+              SIM! QUERO OS 3 BÔNUS POR +R$10
+            </button>
+            <button type="button" onClick={() => handleCheckoutClick('Plano Básico', SITE_CONFIG.checkoutLinks.CHECKOUT_BASICO, SITE_CONFIG.prices.basico)} className="mt-3 w-full py-2 text-sm underline underline-offset-2 text-[#6B655B] cursor-pointer">
+              Não, continuar com o básico por R$17
+            </button>
+            <p className="mt-2 text-[11px] text-[#6B655B]">Compra segura · Garantia de 7 dias</p>
+          </div>
+        </div>
+      </dialog>
 
       {/* Lightbox para ampliação das folhas e detalhes */}
       <LightboxModal
