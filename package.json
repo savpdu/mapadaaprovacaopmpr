@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "node -e \"const sharp=require('sharp'); Promise.all([640,960,1280].map(w=>sharp('public/assets/aistudio/image_9e146447.png').resize({width:w,withoutEnlargement:true}).webp({quality:80}).toFile('public/assets/aistudio/hero-'+w+'.webp'))).catch(e=>{console.error(e);process.exit(1)})\" && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
@@ -31,6 +31,7 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "@types/express": "^4.17.21",
+    "sharp": "^0.34.5"
   }
 }
