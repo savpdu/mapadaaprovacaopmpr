@@ -123,7 +123,7 @@ export default function App() {
       const dialog = upgradeDialog.current;
       if (!dialog) return;
       dialog.querySelectorAll<HTMLImageElement>('img[data-upgrade-image]').forEach(img => {
-        if (!img.getAttribute('src')) img.src = '/images/bonus/' + img.dataset.upgradeImage + '.webp';
+        if (!img.getAttribute('src')) img.src = '/previews/v1/bonus/' + img.dataset.upgradeImage + '.webp';
       });
       dialog.showModal();
       return;
@@ -334,13 +334,13 @@ export default function App() {
                 <div className="h-[220px] sm:h-[240px] bg-[#F5F0E5] p-4 flex items-center justify-center relative overflow-hidden border-b border-[#897653]/15">
                   <div className="relative flex items-center justify-center w-full h-full">
                     <img
-                      src="/images/mapas/mapa-004.webp"
+                      src="/previews/v1/mapas/mapa-004.webp" width={1819} height={2572}
                       alt="Folha real do Mapa 004"
                       className="h-[185px] w-auto rounded-md shadow-md border border-[#302B23]/15 -rotate-6 -translate-x-5"
                       loading="lazy"
                     />
                     <img
-                      src="/images/mapas/mapa-001.webp"
+                      src="/previews/v1/mapas/mapa-001.webp" width={1819} height={2572}
                       alt="Folha real do Mapa 001"
                       className="h-[192px] w-auto rounded-md shadow-lg border border-[#302B23]/20 rotate-4 translate-x-5 relative z-10"
                       loading="lazy"
@@ -364,7 +364,7 @@ export default function App() {
               <article className="rounded-[16px] bg-white border border-[#897653]/25 shadow-xs overflow-hidden flex flex-col">
                 <div className="h-[220px] sm:h-[240px] bg-[#F5F0E5] p-4 flex items-center justify-center border-b border-[#897653]/15">
                   <img
-                    src="/images/crops/conceito-chave.webp"
+                    src="/previews/v1/crops/conceito-chave.webp"
                     alt="Recorte real de explicação simplificada do Mapa 001"
                     className="max-h-full max-w-full object-contain rounded-lg shadow-sm"
                     loading="lazy"
@@ -387,7 +387,7 @@ export default function App() {
               <article className="rounded-[16px] bg-white border border-[#897653]/25 shadow-xs overflow-hidden flex flex-col">
                 <div className="h-[220px] sm:h-[240px] bg-[#F5F0E5] p-4 flex items-center justify-center border-b border-[#897653]/15">
                   <img
-                    src="/images/crops/alerta-prova.webp"
+                    src="/previews/v1/crops/alerta-prova.webp"
                     alt="Recorte real do quadro Alerta de Prova"
                     className="max-h-full max-w-full object-contain rounded-lg shadow-sm"
                     loading="lazy"
@@ -410,7 +410,7 @@ export default function App() {
               <article className="rounded-[16px] bg-white border border-[#897653]/25 shadow-xs overflow-hidden flex flex-col">
                 <div className="h-[220px] sm:h-[240px] bg-[#F5F0E5] p-4 flex items-center justify-center border-b border-[#897653]/15">
                   <img
-                    src="/images/crops/exercicios-gabarito-01.webp"
+                    src="/previews/v1/crops/exercicios-gabarito-01.webp"
                     alt="Recorte real da seção Exercícios de Fixação e Gabarito"
                     className="max-h-full max-w-full object-contain rounded-lg shadow-sm"
                     loading="lazy"
@@ -458,7 +458,7 @@ export default function App() {
                   </div>
                   <div className="mt-4 rounded-lg bg-[#FAF7F0] p-2.5 border border-[#897653]/15 flex items-center gap-3">
                     <img
-                      src="/images/mapas/mapa-004.webp"
+                      src="/previews/v1/mapas/mapa-004.webp" width={1819} height={2572}
                       alt="Página do mapa de Segurança Pública"
                       className="w-11 h-15 object-cover rounded border border-[#302B23]/15 shrink-0"
                       loading="lazy"
@@ -491,7 +491,7 @@ export default function App() {
                   </div>
                   <div className="mt-4 rounded-lg bg-[#FAF7F0] p-2.5 border border-[#897653]/15 flex items-center gap-3">
                     <img
-                      src="/images/crops/conceito-chave.webp"
+                      src="/previews/v1/crops/conceito-chave.webp"
                       alt="Destaque amarelo em regra do mapa"
                       className="w-14 h-14 object-cover rounded border border-[#302B23]/15 shrink-0"
                       loading="lazy"
@@ -523,7 +523,7 @@ export default function App() {
                 </div>
                 <div className="mt-4 rounded-lg bg-[#FAF7F0] p-2.5 border border-[#897653]/15 flex items-center gap-3">
                   <img
-                    src="/images/crops/exercicios-05.webp"
+                    src="/previews/v1/crops/exercicios-05.webp"
                     alt="Checklist de exercícios do mapa"
                     className="w-14 h-14 object-cover rounded border border-[#302B23]/15 shrink-0"
                     loading="lazy"
@@ -984,13 +984,13 @@ export default function App() {
             <div className="md:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[320px] h-[250px] rounded-[16px] bg-[#FAF7F0] border border-[#897653]/25 p-5 flex items-center justify-center overflow-hidden">
                 <img
-                  src="/images/mapas/mapa-002.webp"
+                  src="/previews/v1/mapas/mapa-002.webp" width={1819} height={2572}
                   alt="Folha organizada de estudos"
                   className="w-28 aspect-[1819/2572] rounded border border-[#302B23]/15 shadow-md -rotate-8 -translate-x-8"
                   loading="lazy"
                 />
                 <img
-                  src="/images/mapas/mapa-005.webp"
+                  src="/previews/v1/mapas/mapa-005.webp" width={1819} height={2572}
                   alt="Folha organizada de matemática"
                   className="w-28 aspect-[1819/2572] rounded border border-[#302B23]/15 shadow-lg rotate-6 translate-x-6 relative z-10"
                   loading="lazy"
