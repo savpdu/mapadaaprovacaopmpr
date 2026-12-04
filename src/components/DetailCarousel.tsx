@@ -19,7 +19,16 @@ export function DetailCarousel({
   const [trackIndex, setTrackIndex] = useState(total);
   const [animateTransition, setAnimateTransition] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  const [slidesPerView, setSlidesPerView] = useState(3);
+  const [slidesPerView, setSlidesPerView] = useState(() => window.innerWidth < 640 ? 1.15 : window.innerWidth < 1024 ? 2.1 : 3);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    const element = carouselRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting), { threshold: 0.1 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const [dragOffsetPx, setDragOffsetPx] = useState(0);
 
   const pointerStartX = useRef<number | null>(null);
@@ -67,7 +76,7 @@ export function DetailCarousel({
   }, [animateTransition]);
 
   useEffect(() => {
-    if (isPaused || isLightboxOpen) return;
+    if (!isVisible || isPaused || isLightboxOpen) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -75,7 +84,7 @@ export function DetailCarousel({
       stepNext();
     }, 3400);
     return () => window.clearInterval(timer);
-  }, [isPaused, isLightboxOpen, stepNext]);
+  }, [isVisible, isPaused, isLightboxOpen, stepNext]);
 
   const activeRealIndex = ((trackIndex % total) + total) % total;
 
@@ -107,6 +116,7 @@ export function DetailCarousel({
 
   return (
     <div
+      ref={carouselRef}
       className="relative"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
