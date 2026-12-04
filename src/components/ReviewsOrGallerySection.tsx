@@ -87,7 +87,7 @@ export function ReviewsOrGallerySection({
             >
               <div className="relative aspect-[1819/2572] w-full bg-white overflow-hidden">
                 <img
-                  src={mapa.imageSrc}
+                  src={mapa.imageSrc.replace('/images/', '/previews/v1/')} width={1819} height={2572}
                   alt={`${mapa.numero} — ${mapa.titulo}`}
                   className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-200"
                   loading="lazy"
