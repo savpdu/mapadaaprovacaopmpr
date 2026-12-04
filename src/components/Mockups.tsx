@@ -154,7 +154,7 @@ export function HeroProductMockup({
           className="hidden sm:block absolute left-2 md:left-4 top-6 w-[108px] md:w-[126px] aspect-[1819/2572] rounded-md overflow-hidden bg-white border border-[#302B23]/15 shadow-lg -rotate-12 hover:scale-105 transition-transform cursor-pointer z-0"
         >
           <img
-            src="/images/mapas/mapa-005.webp"
+            src="/previews/v1/mapas/mapa-005.webp" width={1819} height={2572}
             alt="Folha do Mapa 005 — Porcentagem"
             className="w-full h-full object-cover"
             loading="eager"
@@ -170,7 +170,7 @@ export function HeroProductMockup({
           className="absolute left-1 sm:left-16 md:left-24 top-2 sm:top-3 w-[84px] sm:w-[116px] aspect-[1819/2572] rounded-md overflow-hidden bg-white border border-[#302B23]/15 shadow-lg -rotate-6 hover:scale-105 transition-transform cursor-pointer z-10"
         >
           <img
-            src="/images/mapas/mapa-002.webp"
+            src="/previews/v1/mapas/mapa-002.webp" width={1819} height={2572}
             alt="Folha do Mapa 002 — Concordância Verbal"
             className="w-full h-full object-cover"
             loading="eager"
@@ -186,7 +186,7 @@ export function HeroProductMockup({
           className="absolute right-1 sm:right-16 md:right-24 top-3 sm:top-4 w-[84px] sm:w-[116px] aspect-[1819/2572] rounded-md overflow-hidden bg-white border border-[#302B23]/15 shadow-lg rotate-6 hover:scale-105 transition-transform cursor-pointer z-10"
         >
           <img
-            src="/images/mapas/mapa-003.webp"
+            src="/previews/v1/mapas/mapa-003.webp" width={1819} height={2572}
             alt="Folha do Mapa 003 — Direitos e Garantias Fundamentais"
             className="w-full h-full object-cover"
             loading="eager"
@@ -202,7 +202,7 @@ export function HeroProductMockup({
           className="hidden sm:block absolute right-2 md:right-4 top-8 w-[108px] md:w-[126px] aspect-[1819/2572] rounded-md overflow-hidden bg-white border border-[#302B23]/15 shadow-lg rotate-12 hover:scale-105 transition-transform cursor-pointer z-0"
         >
           <img
-            src="/images/mapas/mapa-004.webp"
+            src="/previews/v1/mapas/mapa-004.webp" width={1819} height={2572}
             alt="Folha do Mapa 004 — Segurança Pública Art. 144"
             className="w-full h-full object-cover"
             loading="eager"
@@ -218,7 +218,7 @@ export function HeroProductMockup({
           className="hidden md:block absolute left-10 bottom-3 w-[112px] aspect-[1819/2572] rounded-md overflow-hidden bg-white border border-[#302B23]/20 shadow-xl -rotate-[14deg] hover:scale-105 transition-transform cursor-pointer z-20"
         >
           <img
-            src="/images/mapas/mapa-001.webp"
+            src="/previews/v1/mapas/mapa-001.webp" width={1819} height={2572}
             alt="Folha do Mapa 001 — Crase"
             className="w-full h-full object-cover"
             loading="eager"
@@ -241,7 +241,7 @@ export function HeroProductMockup({
             <div className="w-6 h-1 rounded-full bg-white/15 mx-auto mb-1.5" />
             <div className="aspect-[1819/2572] w-full rounded-[6px] overflow-hidden bg-white">
               <img
-                src="/images/mapas/mapa-004.webp"
+                src="/previews/v1/mapas/mapa-004.webp" width={1819} height={2572}
                 alt="Tablet exibindo Mapa 004 — Segurança Pública Art. 144"
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -293,7 +293,7 @@ export function HeroProductMockup({
             <div className="w-7 h-1 rounded-full bg-white/20 mx-auto mb-1" />
             <div className="aspect-[1819/2572] w-full rounded-[8px] overflow-hidden bg-white">
               <img
-                src="/images/mapas/mapa-001.webp"
+                src="/previews/v1/mapas/mapa-001.webp" width={1819} height={2572}
                 alt="Celular exibindo Mapa 001 — Crase"
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -319,7 +319,7 @@ export function EbookPrincipalMockup({ compact = false }: { compact?: boolean })
       }`}
     >
       <img
-        src="/images/mockup-principal.webp"
+        src="/previews/v1/mockup-principal.webp"
         alt="Mockup 3D do e-book Mapa Visual de Aprovação PMPR 2027 com folhas de mapas visuais"
         className="w-full h-auto block object-contain drop-shadow-[0_14px_24px_rgba(48,43,35,0.18)]"
         loading="lazy"
@@ -383,7 +383,7 @@ export function BonusMockup({
   return (
     <div className={`relative mx-auto select-none ${widthClass}`}>
       <img
-        src={info.src}
+        src={info.src.replace('/images/', '/previews/v1/')}
         alt={info.alt}
         onError={() => setFailed(true)}
         className="w-full h-auto block object-contain drop-shadow-[0_12px_20px_rgba(48,43,35,0.16)]"
