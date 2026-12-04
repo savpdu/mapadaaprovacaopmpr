@@ -1,0 +1,6 @@
+{
+  "name": "Mapa Visual de Aprovação PMPR 2027",
+  "description": "Material visual pré-edital para a preparação do concurso da Polícia Militar do Paraná 2027, com mapas ilustrados, explicações simplificadas, alertas de prova e exercícios de fixação.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
