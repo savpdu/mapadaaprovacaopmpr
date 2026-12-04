@@ -88,8 +88,13 @@ export default function App() {
       setShowMobileStickyCta(y > 520 && !nearOffers);
     };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    let frame = 0;
+    const scheduleScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; onScroll(); });
+    };
+    window.addEventListener('scroll', scheduleScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', scheduleScroll); cancelAnimationFrame(frame); };
   }, []);
 
   const openMapLightbox = (index: number) => {
