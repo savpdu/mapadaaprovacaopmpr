@@ -67,3 +67,13 @@
 .accordion-inner {
   overflow: hidden;
 }
+
+/* Skip offscreen layout and paint while preserving scrollable content. */
+[data-deferred-section] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+[data-deferred-section]#ofertas {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
